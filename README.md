@@ -51,6 +51,10 @@ npm start
 
 All reusable course data is stored in `course.config.json`. The build fails when required fields, valid URLs, module previews or access-control declarations are missing.
 
+The starter remains `isTemplate: true` and `status: draft`. Its example curriculum and assessment settings are unapproved scaffolding. Draft pages use `noindex`, omit Course/Offer structured data and enrolment calls to action, and block the direct enrolment route. Replace placeholder metadata and complete the [publishing checklist](docs/PUBLISHING-CHECKLIST.md) before setting a real course to `isTemplate: false` and `status: published`.
+
+Capstones are prohibited. Use `assessment.competencyChecks` to map separate checks to existing module IDs and one-based outcome numbers. Every outcome needs coverage; checks require independent evidence and reassessment. Actual tasks and rubrics remain protected. The compatibility field `assessment.capstone` must be `false`, and `finalAssessment` controls whether a final assessment is described.
+
 ## Canonical navigation
 
 Public pages load the central navigation runtime:

@@ -1,9 +1,12 @@
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
+import coursePolicy from '../src/utils/course-policy.js';
 
 const root = process.cwd();
 const requiredFiles = [
   'course.config.json',
+  'course.schema.json',
+  'src/utils/course-policy.js',
   'docusaurus.config.js',
   'src/pages/index.jsx',
   'src/pages/register.jsx',
@@ -25,6 +28,7 @@ for (const file of requiredFiles) {
 const configPath = join(root, 'course.config.json');
 if (existsSync(configPath)) {
   const course = JSON.parse(readFileSync(configPath, 'utf8'));
+  errors.push(...coursePolicy.validateCoursePolicy(course));
   const requiredFields = ['courseCode', 'title', 'summary', 'description', 'siteUrl', 'repository', 'locale', 'level', 'estimatedHours', 'audience', 'prerequisites', 'outcomes', 'modules', 'registrationUrl', 'enrolmentUrl', 'loginUrl', 'supportEmail', 'accessPolicy'];
   for (const field of requiredFields) {
     if (course[field] === undefined || course[field] === null || course[field] === '') errors.push(`course.config.json is missing: ${field}`);

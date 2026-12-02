@@ -11,7 +11,9 @@
     "clear": "docusaurus clear",
     "validate:brand": "node scripts/check-brand-terms.mjs",
     "validate:config": "node scripts/validate-template.mjs",
-    "validate": "npm run validate:brand && npm run validate:config && npm run build"
+    "test": "node --test tests/course-policy.test.mjs",
+    "test:built": "node --test tests/built-pages.test.mjs",
+    "validate": "npm run validate:brand && npm run validate:config && npm test && npm run build && npm run test:built"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
@@ -26,7 +28,8 @@
     "@docusaurus/faster": "3.10.2",
     "@docusaurus/module-type-aliases": "3.10.2",
     "@docusaurus/tsconfig": "3.10.2",
-    "@docusaurus/types": "3.10.2"
+    "@docusaurus/types": "3.10.2",
+    "parse5": "7.3.0"
   },
   "engines": {
     "node": ">=20.0.0"
