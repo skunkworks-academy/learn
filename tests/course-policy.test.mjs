@@ -83,6 +83,57 @@ test('active capstone wording in modules and check instructions is rejected', ()
   }
 });
 
+test('capstone requirements in learner-facing metadata and outcomes prevent publication', () => {
+  for (const mutate of [
+    (course) => { course.title = 'Capstone project course'; },
+    (course) => { course.shortTitle = 'Capstone project'; },
+    (course) => { course.summary = 'Build and submit a capstone project to finish the course.'; },
+    (course) => { course.description = 'Learners must complete a capstone project before they can finish this course.'; },
+    (course) => { course.outcomes[0] = 'Build and submit a capstone project'; },
+    (course) => { course.audience = ['Learners completing a capstone project']; },
+    (course) => { course.prerequisites = ['Submit your capstone before starting']; },
+    (course) => { course.credential = {type: 'Capstone completion certificate'}; },
+    (course) => { course.accessPolicy = {publicContent: 'A capstone project is required for access'}; },
+  ]) {
+    const course = publishedFixture();
+    mutate(course);
+    assert.match(errors(course), /unsupported capstone wording/);
+    assert.equal(policy.isPublishedCourse(course), false);
+    assert.equal(policy.courseStructuredData(course), null);
+  }
+});
+
+test('complete explicit prohibitions are valid in metadata, modules and check evidence', () => {
+  for (const prohibition of ['No capstone is required', 'No capstones are required', 'Capstones are prohibited']) {
+    const course = publishedFixture();
+    course.summary = `${prohibition}; learners complete independent competency checks.`;
+    course.description = `${prohibition}. Learners provide separate evidence for each outcome and receive individual feedback.`;
+    course.outcomes[0] = `${prohibition}; explain the supplied concept independently.`;
+    course.modules[0].summary = `${prohibition}; practise each outcome separately.`;
+    course.assessment.competencyChecks[0].evidence = `${prohibition}; submit a standalone explanation of the supplied concept.`;
+    assert.deepEqual(policy.validateCoursePolicy(course), []);
+    assert.equal(policy.isPublishedCourse(course), true);
+  }
+});
+
+test('conditional, unknown and mixed capstone clauses remain rejected', () => {
+  for (const wording of [
+    'No capstone is required until week 12.',
+    'No capstone is required\nuntil week 12.',
+    'No capstone is required, unless the tutor requests one.',
+    'No capstone is required (until week 12).',
+    'No capstone is required — until week 12.',
+    'No capstone is required; submit a capstone project.',
+    'No capstone is required. Submit a capstone project.',
+    'Capstones may not be required.',
+  ]) {
+    const course = publishedFixture();
+    course.assessment.competencyChecks[0].evidence = wording;
+    assert.match(errors(course), /unsupported capstone wording/, wording);
+    assert.equal(policy.isPublishedCourse(course), false, wording);
+  }
+});
+
 test('missing coverage and invalid or duplicated outcome mappings fail', () => {
   const missing = copy();
   missing.assessment.competencyChecks.pop();

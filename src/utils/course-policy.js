@@ -1,5 +1,20 @@
 const statuses = new Set(['draft', 'review', 'approved', 'published', 'retired']);
 const placeholderPattern = /\b(?:COURSE-101|Course 101|replace (?:with|this))\b/i;
+const capstoneProhibitions = new Set([
+  'no capstone is required',
+  'no capstones are required',
+  'capstones are prohibited',
+]);
+
+function hasUnsupportedCapstoneMention(value) {
+  if (typeof value !== 'string') return false;
+  // Only complete, explicitly allowed clauses qualify. A line break is whitespace,
+  // not a clause boundary, so a wrapped "until ..." qualifier cannot escape review.
+  return value.replace(/\s+/g, ' ').split(/[.;]/).some((clause) => {
+    const normalised = clause.trim().toLowerCase();
+    return /\bcapstones?\b/.test(normalised) && !capstoneProhibitions.has(normalised);
+  });
+}
 
 function hasPlaceholderMetadata(course) {
   return ['courseCode', 'title', 'shortTitle', 'summary', 'description']
@@ -54,11 +69,25 @@ function validateCoursePolicy(course) {
     errors.push('Placeholder course metadata cannot be approved or published');
   }
   if (course.assessment?.capstone !== false) errors.push('Capstones are prohibited: assessment.capstone must be false');
+  function checkPublicText(label, value) {
+    if (hasUnsupportedCapstoneMention(value)) errors.push(`${label} contains unsupported capstone wording`);
+  }
+  for (const field of ['courseCode', 'title', 'shortTitle', 'summary', 'description', 'level']) {
+    checkPublicText(field, course[field]);
+  }
+  for (const field of ['audience', 'prerequisites', 'deliveryModes', 'outcomes']) {
+    if (Array.isArray(course[field])) course[field].forEach((value, index) => checkPublicText(`${field}[${index}]`, value));
+  }
+  checkPublicText('credential.type', course.credential?.type);
+  for (const field of ['publicContent', 'protectedContent', 'deliveryPlatform']) {
+    checkPublicText(`accessPolicy.${field}`, course.accessPolicy?.[field]);
+  }
   const modules = Array.isArray(course.modules) ? course.modules : [];
   const outcomes = Array.isArray(course.outcomes) ? course.outcomes : [];
-  if (modules.some((module) => /\bcapstones?\b/i.test(`${module.title} ${module.summary}`))) {
-    errors.push('Curriculum modules must not require a capstone');
-  }
+  modules.forEach((module, index) => {
+    checkPublicText(`modules[${index}].title`, module.title);
+    checkPublicText(`modules[${index}].summary`, module.summary);
+  });
   const checks = course.assessment?.competencyChecks;
   if (!Array.isArray(checks) || checks.length < 2) {
     errors.push('At least two independent competency checks are required');
@@ -78,7 +107,8 @@ function validateCoursePolicy(course) {
     if (!moduleIds.has(check.moduleId)) errors.push(`Competency check ${check.id} refers to an unknown module`);
     if (typeof check.title !== 'string' || check.title.trim().length < 3) errors.push(`Competency check ${check.id} needs a title`);
     if (typeof check.evidence !== 'string' || check.evidence.trim().length < 20) errors.push(`Competency check ${check.id} needs a separate evidence description`);
-    if (/\bcapstones?\b/i.test(`${check.title} ${check.evidence}`)) errors.push(`Competency check ${check.id} must not require a capstone`);
+    checkPublicText(`Competency check ${check.id} title`, check.title);
+    checkPublicText(`Competency check ${check.id} evidence`, check.evidence);
     const numbers = check.outcomeNumbers;
     if (!Array.isArray(numbers) || numbers.length === 0 || new Set(numbers).size !== numbers.length) {
       errors.push(`Competency check ${check.id} needs unique outcome numbers`);

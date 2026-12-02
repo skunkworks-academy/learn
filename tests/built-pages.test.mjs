@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {parse} from 'parse5';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
 import policy from '../src/utils/course-policy.js';
 
 const course = JSON.parse(readFileSync(new URL('../course.config.json', import.meta.url), 'utf8'));
@@ -33,6 +35,25 @@ function structuredTypes(document) {
 }
 
 const published = policy.isPublishedCourse(course);
+
+function assertIndependentAssessment(document, configuredCourse) {
+  assert.equal(configuredCourse.assessment.capstone, false);
+  assert.deepEqual(policy.validateCoursePolicy(configuredCourse), []);
+  const section = elements(document).find((node) => attribute(node, 'id') === 'assessment');
+  assert.ok(section, 'Missing assessment section');
+  const text = normaliseText(textContent(section));
+  assert.ok(text.includes(policy.assessmentSummary(configuredCourse)), 'Missing configured assessment description');
+  if (!configuredCourse.assessment.finalAssessment) assert.doesNotMatch(text, /a final assessment/);
+  const checks = elements(section).filter((node) => node.tagName === 'article' && (attribute(node, 'class') ?? '').split(/\s+/).includes('module'));
+  assert.equal(checks.length, configuredCourse.assessment.competencyChecks.length, 'Render every independent competency check');
+  configuredCourse.assessment.competencyChecks.forEach((check, index) => {
+    const checkText = normaliseText(textContent(checks[index]));
+    assert.ok(checkText.includes(normaliseText(check.title)));
+    assert.ok(checkText.includes(normaliseText(check.evidence)));
+    assert.ok(checkText.includes(`and module ${check.moduleId}`));
+    assert.ok(elements(checks[index]).some((node) => node.tagName === 'span' && textContent(node) === 'Independent'));
+  });
+}
 
 test('HTML parsing preserves escaped course text and handles comments and script end tags', () => {
   const document = parse('<p>Compare x &lt; y &amp; &quot;z&quot; &gt; 0.</p><!-- hidden --><script>hiddenScript()</script ><style>hiddenStyle{}</style ><p>Ready.</p>');
@@ -81,13 +102,26 @@ test('built course offer and enrolment calls to action follow publication state'
   }
 });
 
-test('built assessment shows independent checks and no capstone requirement', () => {
-  const text = normaliseText(textContent(page()));
-  assert.doesNotMatch(text, /capstones?/i);
-  if (!course.assessment.finalAssessment) assert.doesNotMatch(text, /a final assessment/);
-  for (const check of course.assessment.competencyChecks) {
-    assert.ok(text.includes(normaliseText(check.title)));
-    assert.ok(text.includes(normaliseText(check.evidence)));
-    assert.ok(text.includes(`and module ${check.moduleId}`));
-  }
+test('built assessment shows every independent check with capstones disabled by policy', () => {
+  assertIndependentAssessment(page(), course);
+});
+
+test('assessment assertions permit explicit prohibition prose without dropping check coverage', () => {
+  const fixture = structuredClone(course);
+  fixture.summary = 'No capstone is required; learners complete independent competency checks.';
+  fixture.assessment.competencyChecks[0].evidence = 'No capstone is required; submit a standalone explanation of the supplied concept.';
+  const renderFixture = (checks) => parse(renderToStaticMarkup(createElement('main', null,
+    createElement('p', null, fixture.summary),
+    createElement('section', {id: 'assessment'},
+      createElement('p', null, policy.assessmentSummary(fixture)),
+      checks.map((check) => createElement('article', {className: 'module', key: check.id},
+        createElement('h3', null, check.title),
+        createElement('p', null, check.evidence),
+        createElement('p', null, `Maps to outcome ${check.outcomeNumbers.join(', ')} and module ${check.moduleId}.`),
+        createElement('span', {className: 'status'}, 'Independent'),
+      )),
+    ),
+  )));
+  assertIndependentAssessment(renderFixture(fixture.assessment.competencyChecks), fixture);
+  assert.throws(() => assertIndependentAssessment(renderFixture(fixture.assessment.competencyChecks.slice(1)), fixture), /Render every independent competency check/);
 });

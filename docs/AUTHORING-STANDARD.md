@@ -40,6 +40,12 @@ The `assessment.competencyChecks` array contains public scaffolding, not complet
 
 Keep `assessment.capstone` set to `false`. The field remains as an explicit compatibility and validation guard. The template uses `finalAssessment: false`; the public description must respect that setting.
 
+### Wording checked automatically
+
+The policy checks learner-facing course metadata, audience, prerequisites, outcomes, access and credential text, module titles/summaries, and competency-check titles/evidence. It rejects capstone mentions except these complete prohibition clauses: `No capstone is required`, `No capstones are required`, or `Capstones are prohibited`. Case and whitespace are normalised; a clause must end at a full stop, semicolon or the end of its field. A newline alone does not end a clause. Qualifiers such as `until week 12`, comma continuations and any other wording containing a capstone mention require correction or review. For example, `No capstone is required; submit a standalone explanation.` is accepted, while `No capstone is required; submit a capstone project.` is rejected.
+
+This is a narrow wording rule, not natural-language interpretation or approval of the learning design. Reviewers must still check that the actual activities do not introduce a cumulative project under another name.
+
 ## Technical accuracy
 
 Commands, product behaviour, licensing statements and certification references must be verified against authoritative vendor documentation. Record the relevant product version and review date where procedures may change.
