@@ -10,6 +10,7 @@
   "locale": "en-ZA",
   "version": "1.0",
   "status": "draft",
+  "isTemplate": true,
   "level": "Foundation",
   "deliveryModes": ["Self-paced", "Instructor-led"],
   "estimatedHours": 12,
@@ -35,13 +36,47 @@
     {"id": "03", "title": "Guided implementation", "summary": "A structured implementation using realistic examples."},
     {"id": "04", "title": "Practical lab", "summary": "Hands-on tasks with evidence capture and validation."},
     {"id": "05", "title": "Operations and security", "summary": "Operational readiness, troubleshooting, risk and governance."},
-    {"id": "06", "title": "Assessment and capstone", "summary": "Knowledge validation, applied assessment and final submission."}
+    {"id": "06", "title": "Competency checks and reassessment", "summary": "Separate outcome checks with individual evidence, feedback and targeted reassessment."}
   ],
   "assessment": {
     "knowledgeChecks": 6,
-    "finalAssessment": true,
+    "finalAssessment": false,
     "passMark": 80,
-    "capstone": true
+    "capstone": false,
+    "competencyChecks": [
+      {
+        "id": "check-01",
+        "title": "Concept explanation",
+        "moduleId": "02",
+        "outcomeNumbers": [1],
+        "independent": true,
+        "evidence": "A short explanation responding to a supplied concept prompt; no earlier submission is required."
+      },
+      {
+        "id": "check-02",
+        "title": "Isolated workflow task",
+        "moduleId": "03",
+        "outcomeNumbers": [2],
+        "independent": true,
+        "evidence": "The result of one bounded task in a fresh practice environment, assessed on its own."
+      },
+      {
+        "id": "check-03",
+        "title": "Evidence capture",
+        "moduleId": "04",
+        "outcomeNumbers": [3],
+        "independent": true,
+        "evidence": "An evidence record from a separately supplied practice task, checked against its own rubric."
+      },
+      {
+        "id": "check-04",
+        "title": "Operational judgement",
+        "moduleId": "05",
+        "outcomeNumbers": [4],
+        "independent": true,
+        "evidence": "A response to a standalone operational scenario identifying risks and justified controls."
+      }
+    ]
   },
   "labs": {
     "included": true,

@@ -1,4 +1,5 @@
 const course = require('./course.config.json');
+const {isPublishedCourse} = require('./src/utils/course-policy.js');
 
 const navigationVersion = '2026.07.07.1';
 const navigationUrl = `https://skunkworksacademy.com/assets/academy-navigation.js?v=${navigationVersion}`;
@@ -77,7 +78,7 @@ const config = {
     metadata: [
       {name: 'description', content: course.summary},
       {name: 'author', content: 'Skunkworks Academy'},
-      {name: 'robots', content: 'index,follow,max-image-preview:large,max-snippet:-1'},
+      {name: 'robots', content: isPublishedCourse(course) ? 'index,follow,max-image-preview:large,max-snippet:-1' : 'noindex,follow'},
       {name: 'theme-color', content: '#050505'},
       {property: 'og:locale', content: 'en_ZA'},
       {property: 'og:type', content: 'website'},

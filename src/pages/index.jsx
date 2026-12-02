@@ -2,6 +2,7 @@ import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import coursePolicy from '../utils/course-policy';
 
 function Section({eyebrow, title, children, id}) {
   return (
@@ -18,32 +19,13 @@ function Section({eyebrow, title, children, id}) {
 export default function Home() {
   const {siteConfig} = useDocusaurusContext();
   const course = siteConfig.customFields.course;
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'Course',
-    name: course.title,
-    description: course.description,
-    courseCode: course.courseCode,
-    educationalLevel: course.level,
-    inLanguage: course.locale,
-    timeRequired: `PT${course.estimatedHours}H`,
-    provider: {
-      '@type': 'EducationalOrganization',
-      name: 'Skunkworks Academy',
-      url: 'https://skunkworksacademy.com/',
-    },
-    offers: {
-      '@type': 'Offer',
-      category: course.deliveryModes.join(', '),
-      url: course.enrolmentUrl,
-      availability: 'https://schema.org/OnlineOnly',
-    },
-  };
+  const published = coursePolicy.isPublishedCourse(course);
+  const structuredData = coursePolicy.courseStructuredData(course);
 
   return (
     <Layout title={`${course.courseCode} | ${course.title}`} description={course.summary}>
       <Head>
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+        {structuredData && <script type="application/ld+json">{JSON.stringify(structuredData)}</script>}
       </Head>
       <main className="pageShell" id="main-content">
         <section className="hero">
@@ -51,18 +33,19 @@ export default function Home() {
             <p className="eyebrow">{course.courseCode} · {course.level}</p>
             <h1>{course.title}</h1>
             <p className="lead">{course.summary}</p>
+            {!published && <p className="accessNote" role="note"><strong>{course.isTemplate ? 'Draft template' : 'Course unavailable for enrolment'}.</strong> This is not a published course offer. Curriculum, assessment and completion details remain subject to review.</p>}
             <div className="actions">
-              <Link className="button primary" to="/enrol">Enrol now</Link>
+              {published && <Link className="button primary" to="/enrol">Enrol now</Link>}
               <Link className="button" to="/register">Create an account</Link>
               <Link className="button ghost" to="/login">Learner sign-in</Link>
             </div>
             <p className="accessNote">Registration and active course enrolment are required before lessons, labs, assessments or downloads can be accessed.</p>
           </div>
-          <aside className="heroPanel" aria-label="Course facts">
-            <div><strong>{course.estimatedHours}</strong><span>Estimated hours</span></div>
-            <div><strong>{course.modules.length}</strong><span>Learning modules</span></div>
-            <div><strong>{course.assessment.passMark}%</strong><span>Required pass mark</span></div>
-            <div><strong>{course.deliveryModes.join(' + ')}</strong><span>Delivery options</span></div>
+          <aside className="heroPanel" aria-label={published ? 'Course facts' : 'Unapproved course settings'}>
+            <div><strong>{course.estimatedHours}</strong><span>{published ? 'Estimated hours' : 'Proposed hours'}</span></div>
+            <div><strong>{course.modules.length}</strong><span>{published ? 'Learning modules' : 'Proposed modules'}</span></div>
+            <div><strong>{course.assessment.passMark}%</strong><span>{published ? 'Required pass mark' : 'Proposed pass mark'}</span></div>
+            <div><strong>{course.deliveryModes.join(' + ')}</strong><span>{published ? 'Delivery options' : 'Proposed delivery'}</span></div>
           </aside>
         </section>
 
@@ -106,9 +89,18 @@ export default function Home() {
 
         <Section eyebrow="Evidence of skill" title="Labs, assessment and completion" id="assessment">
           <div className="cardGrid three">
-            <article className="card"><h3>Guided practice</h3><p>{course.labs.included ? 'Hands-on activities are included and may require a provisioned Academy lab.' : 'This course does not require a provisioned lab.'}</p></article>
-            <article className="card"><h3>Assessment</h3><p>{course.assessment.knowledgeChecks} knowledge checks, a final assessment and {course.assessment.capstone ? 'an applied capstone.' : 'no capstone requirement.'}</p></article>
-            <article className="card"><h3>Completion evidence</h3><p>{course.credential.type}{course.credential.badgeEligible ? ' with badge eligibility where completion criteria are met.' : '.'}</p></article>
+            <article className="card"><h3>Guided practice</h3><p>{!published ? 'Practice tasks and lab requirements are draft settings awaiting course review.' : course.labs.included ? 'Hands-on activities are included and may require a provisioned Academy lab.' : 'This course does not require a provisioned lab.'}</p></article>
+            <article className="card"><h3>{published ? 'Assessment' : 'Draft assessment structure'}</h3><p>{coursePolicy.assessmentSummary(course)}</p></article>
+            <article className="card"><h3>Completion evidence</h3><p>{published ? `${course.credential.type}${course.credential.badgeEligible ? ' with badge eligibility where completion criteria are met.' : '.'}` : 'Completion and badge rules require approval before any credential is offered.'}</p></article>
+          </div>
+          <div className="moduleList">
+            {course.assessment.competencyChecks.map((check) => (
+              <article className="module" key={check.id}>
+                <span>{check.moduleId}</span>
+                <div><h3>{check.title}</h3><p>{check.evidence}</p><p>Maps to outcome {check.outcomeNumbers.join(', ')} and module {check.moduleId}.</p></div>
+                <span className="status">Independent</span>
+              </article>
+            ))}
           </div>
         </Section>
 
@@ -121,8 +113,8 @@ export default function Home() {
         </Section>
 
         <section className="cta" id="support">
-          <div><p className="eyebrow">Start the learner journey</p><h2>Register, enrol and continue in the Academy Portal.</h2><p>For course support, contact <a href={`mailto:${course.supportEmail}`}>{course.supportEmail}</a>.</p></div>
-          <div className="actions"><Link className="button primary" to="/enrol">Enrol now</Link><a className="button" href={course.loginUrl}>Open Portal</a></div>
+          <div><p className="eyebrow">Academy learner services</p><h2>{published ? 'Register, enrol and continue in the Academy Portal.' : 'Explore the Academy Portal.'}</h2><p>For course support, contact <a href={`mailto:${course.supportEmail}`}>{course.supportEmail}</a>.</p></div>
+          <div className="actions">{published && <Link className="button primary" to="/enrol">Enrol now</Link>}<a className="button" href={course.loginUrl}>Open Portal</a></div>
         </section>
       </main>
       <footer className="siteFooter"><div className="pageShell"><strong>Skunkworks Academy</strong><span>Dream. Design. Deliver.</span></div></footer>

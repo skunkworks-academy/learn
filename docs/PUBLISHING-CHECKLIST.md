@@ -5,6 +5,7 @@
 - [ ] Course code, title, level, version and status are correct.
 - [ ] Audience, prerequisites and estimated duration are realistic.
 - [ ] Outcomes are measurable and mapped to modules and assessment.
+- [ ] Every outcome has an independent competency check with its own evidence and reassessment; there is no capstone or cumulative project requirement.
 - [ ] Delivery modes, lab requirements and credential rules are defined.
 
 ## Learner access
@@ -46,6 +47,7 @@
 ## Release
 
 - [ ] Version and changelog are updated.
+- [ ] Placeholder metadata is replaced and `isTemplate` is `false`; template content remains `draft`.
 - [ ] Course status is set to `published`.
 - [ ] Enrolment and learner support teams are briefed.
 - [ ] Rollback and retirement paths are documented.

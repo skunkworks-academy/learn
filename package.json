@@ -11,7 +11,9 @@
     "clear": "docusaurus clear",
     "validate:brand": "node scripts/check-brand-terms.mjs",
     "validate:config": "node scripts/validate-template.mjs",
-    "validate": "npm run validate:brand && npm run validate:config && npm run build"
+    "test": "node --test tests/course-policy.test.mjs",
+    "test:built": "node --test tests/built-pages.test.mjs",
+    "validate": "npm run validate:brand && npm run validate:config && npm test && npm run build && npm run test:built"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
