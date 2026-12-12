@@ -1,0 +1,28 @@
+.ghesPage { padding-block: 36px 64px; }
+.ghesPage h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.08; letter-spacing: -.035em; max-width: 980px; }
+.ghesPage h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.15; letter-spacing: -.025em; }
+.ghesPage h3 { line-height: 1.2; }
+.ghesPage p, .ghesPage li { line-height: 1.65; }
+.ghesPage li + li { margin-top: .65rem; }
+.ghesNotice { border: 1px solid var(--sw-line); border-left: 4px solid var(--sw-accent-2); border-radius: 12px; padding: 18px 22px; color: var(--sw-muted); background: var(--sw-surface); }
+.ghesNotice strong { display: block; color: var(--ifm-font-color-base); margin-bottom: 6px; }
+.ghesHero { padding-block: 52px 24px; }
+.ghesHero .lead { max-width: 880px; }
+.ghesBreadcrumb { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 24px; font-size: .9rem; }
+.ghesBreadcrumb a, .ghesPage section a { text-decoration: underline; text-underline-offset: 3px; }
+.ghesCourseGrid, .ghesColumns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.ghesTile, .ghesModuleTile { display: flex; flex-direction: column; position: relative; gap: 12px; padding: 28px; border: 1px solid var(--sw-line); border-radius: 18px; background: var(--sw-surface); color: var(--ifm-font-color-base); text-decoration: none !important; transition: border-color .2s, transform .2s; }
+.ghesTile:hover, .ghesModuleTile:hover { border-color: var(--sw-accent-2); color: inherit; transform: translateY(-3px); box-shadow: var(--sw-shadow); }
+.ghesTile h3 { font-size: 27px; max-width: 80%; }
+.ghesTile p, .ghesModuleTile p { color: var(--sw-muted); margin: 0; }
+.ghesStep { font-size: 34px; color: var(--sw-muted); align-self: flex-end; }
+.ghesTileAction { margin-top: auto; font-weight: 700; padding-top: 16px; }
+.ghesPanel { padding: 24px; background: var(--sw-surface); border: 1px solid var(--sw-line); border-radius: 18px; }
+.ghesModuleList { display: grid; gap: 16px; }
+.ghesDiagram { padding: 20px; margin: 28px 0; border: 1px solid var(--sw-line); border-radius: 18px; background: var(--sw-surface); }
+.ghesDiagram img { display: block; width: 100%; height: auto; }
+.ghesDiagram figcaption { margin-top: 16px; color: var(--sw-muted); font-size: .9rem; }
+.ghesModuleNav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--sw-line); padding-top: 24px; }
+.ghesSupport { border-top: 1px solid var(--sw-line); margin-top: 52px; padding-top: 32px; max-width: 960px; }
+@media(max-width: 760px) { .ghesCourseGrid,.ghesColumns { grid-template-columns: 1fr; } .ghesPage { padding-top: 22px; } .ghesHero { padding-top: 32px; } .ghesTile,.ghesPanel { padding: 20px; } .ghesDiagram { padding: 10px; } }
+@media(prefers-reduced-motion:reduce) { .ghesTile,.ghesModuleTile { transition: none; } .ghesTile:hover,.ghesModuleTile:hover { transform:none; } }

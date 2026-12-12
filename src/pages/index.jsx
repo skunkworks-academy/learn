@@ -35,6 +35,7 @@ export default function Home() {
             <p className="lead">{course.summary}</p>
             {!published && <p className="accessNote" role="note"><strong>{course.isTemplate ? 'Draft template' : 'Course unavailable for enrolment'}.</strong> This is not a published course offer. Curriculum, assessment and completion details remain subject to review.</p>}
             <div className="actions">
+              <Link className="button" to="/pathways/ghes-administrator/">GHES administrator curriculum</Link>
               {published && <Link className="button primary" to="/enrol">Enrol now</Link>}
               <Link className="button" to="/register">Create an account</Link>
               <Link className="button ghost" to="/login">Learner sign-in</Link>
@@ -117,7 +118,6 @@ export default function Home() {
           <div className="actions">{published && <Link className="button primary" to="/enrol">Enrol now</Link>}<a className="button" href={course.loginUrl}>Open Portal</a></div>
         </section>
       </main>
-      <footer className="siteFooter"><div className="pageShell"><strong>Skunkworks Academy</strong><span>Dream. Design. Deliver.</span></div></footer>
     </Layout>
   );
 }

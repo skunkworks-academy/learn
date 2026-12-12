@@ -1,0 +1,105 @@
+{
+  "$schema": "../../course.schema.json",
+  "schemaVersion": 1,
+  "courseCode": "GHES-ADM-101",
+  "title": "GitHub Enterprise Server Platform Foundations",
+  "shortTitle": "Platform foundations",
+  "summary": "Plan a supportable GitHub Enterprise Server deployment, separate administrative access from developer traffic, and define evidence for a controlled handover.",
+  "description": "Plan a supportable GitHub Enterprise Server deployment, separate administrative access from developer traffic, and define evidence for a controlled handover. Includes three standalone practice modules and independent evidence-based competency checks.",
+  "siteUrl": "https://learn.skunkworksacademy.com/",
+  "repository": "learn",
+  "locale": "en-ZA",
+  "version": "0.1.0",
+  "status": "draft",
+  "isTemplate": false,
+  "level": "Foundation",
+  "deliveryModes": [
+    "Self-paced",
+    "Virtual instructor-led"
+  ],
+  "estimatedHours": 6,
+  "audience": [
+    "Infrastructure administrators moving into self-hosted developer platforms"
+  ],
+  "prerequisites": [
+    "Use Git clone, commit and push in a disposable repository.",
+    "Read a network diagram and explain DNS, TLS and virtual machines."
+  ],
+  "outcomes": [
+    "Produce a deployment responsibility map that distinguishes appliance, infrastructure and optional service ownership.",
+    "Assess a fictional connectivity plan and produce scoped remediation for administrative and application traffic.",
+    "Define a reversible configuration review and acceptance record for a new platform service."
+  ],
+  "modules": [
+    {
+      "id": "101-01",
+      "title": "Deployment and service ownership",
+      "summary": "Map the appliance, infrastructure and optional services to named owners, dependencies and acceptance evidence."
+    },
+    {
+      "id": "101-02",
+      "title": "Network, storage and TLS readiness",
+      "summary": "Review traffic sources, service ports, certificate ownership and capacity assumptions before installation."
+    },
+    {
+      "id": "101-03",
+      "title": "Controlled configuration and handover",
+      "summary": "Prepare a change record, acceptance probes, ownership handover and explicit stop conditions."
+    }
+  ],
+  "assessment": {
+    "knowledgeChecks": 6,
+    "finalAssessment": false,
+    "passMark": 80,
+    "capstone": false,
+    "competencyChecks": [
+      {
+        "id": "CC-101-01",
+        "title": "Deployment and service ownership evidence review",
+        "moduleId": "101-01",
+        "outcomeNumbers": [
+          1
+        ],
+        "independent": true,
+        "evidence": "An annotated deployment boundary and six-row responsibility table, with assumptions and acceptance owners."
+      },
+      {
+        "id": "CC-101-02",
+        "title": "Network, storage and TLS readiness evidence review",
+        "moduleId": "101-02",
+        "outcomeNumbers": [
+          2
+        ],
+        "independent": true,
+        "evidence": "A corrected traffic matrix and a readiness checklist naming TLS and capacity owners."
+      },
+      {
+        "id": "CC-101-03",
+        "title": "Controlled configuration and handover evidence review",
+        "moduleId": "101-03",
+        "outcomeNumbers": [
+          3
+        ],
+        "independent": true,
+        "evidence": "A change record and service handover with acceptance probes, stop conditions and unresolved items."
+      }
+    ]
+  },
+  "labs": {
+    "included": true,
+    "requiresProvisioning": false
+  },
+  "credential": {
+    "type": "Completion recognition pending approval",
+    "badgeEligible": false
+  },
+  "registrationUrl": "https://portal.skunkworksacademy.com/",
+  "enrolmentUrl": "https://portal.skunkworksacademy.com/",
+  "loginUrl": "https://portal.skunkworksacademy.com/",
+  "supportEmail": "training@skunkworksacademy.com",
+  "accessPolicy": {
+    "publicContent": "Course overviews, outcomes, module previews, original concept diagrams and source references",
+    "protectedContent": "Full lessons, practice materials, competency tasks, marking rubrics and learner evidence",
+    "deliveryPlatform": "Academy Portal; course provisioning and entitlement integration pending"
+  }
+}
