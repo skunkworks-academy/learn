@@ -21,7 +21,10 @@ test('every authored course has independent complete policy coverage and a match
 });
 test('all seventeen preview destinations are built with draft and shared-shell boundaries',()=>{
  assert.equal(paths.length,17);
- const sitemap=readFileSync(new URL('../build/sitemap.xml',import.meta.url),'utf8');
+ // Docusaurus may omit the sitemap entirely when all routes are noindex drafts.
+ const sitemapFile=new URL('../build/sitemap.xml',import.meta.url);
+ const sitemap=existsSync(sitemapFile)?readFileSync(sitemapFile,'utf8'):'';
+ if(!existsSync(sitemapFile)) assert.equal(programme.status,'draft');
  assert.doesNotMatch(sitemap,/ghes-(?:administrator|platform|identity|automation|operations)/);
 
  for(const path of paths){
