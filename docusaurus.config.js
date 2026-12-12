@@ -35,6 +35,8 @@ const config = {
     },
   },
   headTags: [
+    {tagName: 'link', attributes: {rel: 'stylesheet', href: 'https://www.skunkworksacademy.com/assets/academy-brand-theme.css?rev=2026.11.05.2'}},
+    {tagName: 'script', attributes: {src: 'https://www.skunkworksacademy.com/assets/academy-navigation-v11.js?v=2026.09.08.2&nav=2026.12.06.1', defer: 'true', 'data-skunkworks-react-safe': 'true'}},
     {
       tagName: 'link',
       attributes: {rel: 'icon', type: 'image/png', href: 'https://www.skunkworksacademy.com/images/favicon-search.png', media: '(prefers-color-scheme: light)'},

@@ -1,0 +1,105 @@
+{
+  "$schema": "../../course.schema.json",
+  "schemaVersion": 1,
+  "courseCode": "GHES-ADM-201",
+  "title": "GitHub Enterprise Server Identity and Governance",
+  "shortTitle": "Identity and governance",
+  "summary": "Design identity integration, review administrative privileges and investigate a synthetic audit trail using separate, reviewable competency checks.",
+  "description": "Design identity integration, review administrative privileges and investigate a synthetic audit trail using separate, reviewable competency checks. Includes three standalone practice modules and independent evidence-based competency checks.",
+  "siteUrl": "https://learn.skunkworksacademy.com/",
+  "repository": "learn",
+  "locale": "en-ZA",
+  "version": "0.1.0",
+  "status": "draft",
+  "isTemplate": false,
+  "level": "Intermediate",
+  "deliveryModes": [
+    "Self-paced",
+    "Virtual instructor-led"
+  ],
+  "estimatedHours": 6,
+  "audience": [
+    "Platform, identity and security administrators"
+  ],
+  "prerequisites": [
+    "Demonstrate the platform foundation outcomes or equivalent experience.",
+    "Explain identity providers, groups and least privilege."
+  ],
+  "outcomes": [
+    "Design an identity flow and a separately controlled recovery-access procedure for a fictional enterprise.",
+    "Review a synthetic access inventory and propose least-privilege changes with accountable approval and reassessment.",
+    "Construct a UTC event timeline that separates observation, inference and missing evidence."
+  ],
+  "modules": [
+    {
+      "id": "201-01",
+      "title": "Identity integration and recovery access",
+      "summary": "Compare identity choices, failure modes and access recovery without changing a live identity provider."
+    },
+    {
+      "id": "201-02",
+      "title": "Privileges and account lifecycle",
+      "summary": "Separate platform administration, organisation ownership and repository access in joiner, mover and leaver cases."
+    },
+    {
+      "id": "201-03",
+      "title": "Audit evidence and investigation",
+      "summary": "Interpret synthetic audit records, identify collection gaps and prepare a proportionate escalation."
+    }
+  ],
+  "assessment": {
+    "knowledgeChecks": 6,
+    "finalAssessment": false,
+    "passMark": 80,
+    "capstone": false,
+    "competencyChecks": [
+      {
+        "id": "CC-201-01",
+        "title": "Identity integration and recovery access evidence review",
+        "moduleId": "201-01",
+        "outcomeNumbers": [
+          1
+        ],
+        "independent": true,
+        "evidence": "An identity option decision, lifecycle map and recovery-access review with a test plan."
+      },
+      {
+        "id": "CC-201-02",
+        "title": "Privileges and account lifecycle evidence review",
+        "moduleId": "201-02",
+        "outcomeNumbers": [
+          2
+        ],
+        "independent": true,
+        "evidence": "A least-privilege review and independently testable joiner, mover and leaver evidence checklist."
+      },
+      {
+        "id": "CC-201-03",
+        "title": "Audit evidence and investigation evidence review",
+        "moduleId": "201-03",
+        "outcomeNumbers": [
+          3
+        ],
+        "independent": true,
+        "evidence": "A synthetic audit timeline and escalation note separating fact, inference and collection limits."
+      }
+    ]
+  },
+  "labs": {
+    "included": true,
+    "requiresProvisioning": false
+  },
+  "credential": {
+    "type": "Completion recognition pending approval",
+    "badgeEligible": false
+  },
+  "registrationUrl": "https://portal.skunkworksacademy.com/",
+  "enrolmentUrl": "https://portal.skunkworksacademy.com/",
+  "loginUrl": "https://portal.skunkworksacademy.com/",
+  "supportEmail": "training@skunkworksacademy.com",
+  "accessPolicy": {
+    "publicContent": "Course overviews, outcomes, module previews, original concept diagrams and source references",
+    "protectedContent": "Full lessons, practice materials, competency tasks, marking rubrics and learner evidence",
+    "deliveryPlatform": "Academy Portal; course provisioning and entitlement integration pending"
+  }
+}

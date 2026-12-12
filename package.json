@@ -12,7 +12,7 @@
     "validate:brand": "node scripts/check-brand-terms.mjs",
     "validate:config": "node scripts/validate-template.mjs",
     "test": "node --test tests/course-policy.test.mjs",
-    "test:built": "node --test tests/built-pages.test.mjs",
+    "test:built": "node --test tests/built-pages.test.mjs tests/ghes-curriculum.test.mjs",
     "validate": "npm run validate:brand && npm run validate:config && npm test && npm run build && npm run test:built"
   },
   "dependencies": {
