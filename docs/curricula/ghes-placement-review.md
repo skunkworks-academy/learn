@@ -1,4 +1,4 @@
-# Placement review — 12 December 2026
+# Placement review â€” 12 December 2026
 
 ## Verified ChatGPT Space context
 
@@ -6,7 +6,7 @@
 
 ## Suitable locations
 
-- Academy Space: propose `Curriculum development > GitHub Enterprise Server Administrator`, with one child per course and a separate review/evidence register. No Space pages were created, moved or shared by this check. Check actual collaborator grants before placing restricted assessor material there.
+- Academy Space: propose `Curriculum development > GitHub Enterprise Server Administrator`, with one child per course and a separate review/evidence register. No Space pages were created, moved or shared by this check. The sharing snapshot showed an owner and no direct or inherited collaborator grants. Recheck grants before future placement of restricted assessor material; this review changed no sharing.
 - `skunkworks-academy/learn`: public metadata, course/module preview routes, concept diagrams and source evidence. The existing reusable template remains intact.
 - Academy Portal: eventual entitled lesson/lab delivery and separate staff assessment access. Course objects, private storage and entitlement checks have not been provisioned by this authoring change.
 - This private local pack: complete learner drafts and a separate assessor pack, available for review and eventual private import.
