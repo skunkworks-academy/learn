@@ -30,7 +30,7 @@ export default function Home() {
       <main className="pageShell" id="main-content">
         <section className="hero">
           <div className="heroCopy">
-            <p className="eyebrow">{course.courseCode} Â· {course.level}</p>
+            <p className="eyebrow">{course.courseCode} · {course.level}</p>
             <h1>{course.title}</h1>
             <p className="lead">{course.summary}</p>
             {!published && <p className="accessNote" role="note"><strong>{course.isTemplate ? 'Draft template' : 'Course unavailable for enrolment'}.</strong> This is not a published course offer. Curriculum, assessment and completion details remain subject to review.</p>}

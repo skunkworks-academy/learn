@@ -21,9 +21,13 @@ test('every authored course has independent complete policy coverage and a match
 });
 test('all seventeen preview destinations are built with draft and shared-shell boundaries',()=>{
  assert.equal(paths.length,17);
+ const sitemap=readFileSync(new URL('../build/sitemap.xml',import.meta.url),'utf8');
+ assert.doesNotMatch(sitemap,/ghes-(?:administrator|platform|identity|automation|operations)/);
+
  for(const path of paths){
   const html=readFileSync(new URL(`../build/${path}index.html`,import.meta.url),'utf8');const all=nodes(parse(html));
   assert.equal(all.filter(n=>n.tagName==='h1').length,1,path);
+  assert.ok(all.some(n=>n.tagName==='link'&&attr(n,'rel')==='canonical'&&attr(n,'href')===`https://learn.skunkworksacademy.com/${path}`),`Canonical mismatch ${path}`);
   assert.equal(all.filter(n=>n.tagName==='main').length,1,path);
   assert.ok(all.some(n=>attr(n,'name')==='robots'&&attr(n,'content')==='noindex,follow'),path);
   assert.equal(all.filter(n=>n.tagName==='script'&&attr(n,'data-skunkworks-react-safe')==='true').length,1,path);
