@@ -70,7 +70,7 @@ const config = {
         sitemap: {
           changefreq: 'weekly',
           priority: 0.7,
-          ignorePatterns: ['/login/**', '/pathways/ghes-administrator/**', '/courses/ghes-*/**'],
+          ignorePatterns: ['/login/**', '/pathways/ghes-administrator/**', '/courses/ghes-*/**', '/courses/storage-defender-cluster-operations/**'],
         },
       },
     ],
