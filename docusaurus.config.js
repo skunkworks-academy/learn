@@ -1,4 +1,5 @@
 const course = require('./course.config.json');
+const {isPublishedCourse} = require('./src/utils/course-policy.js');
 
 const navigationVersion = '2026.07.07.1';
 const navigationUrl = `https://skunkworksacademy.com/assets/academy-navigation.js?v=${navigationVersion}`;
@@ -6,6 +7,7 @@ const faviconBlack = 'https://raw.githubusercontent.com/skunkworks-academy/www/r
 const faviconWhite = 'https://raw.githubusercontent.com/skunkworks-academy/www/refs/heads/main/images/favicon-white.png';
 
 const config = {
+  favicon: 'images/favicon-search.png',
   title: `${course.courseCode} | ${course.title}`,
   tagline: course.summary,
   url: course.siteUrl,
@@ -33,13 +35,15 @@ const config = {
     },
   },
   headTags: [
+    {tagName: 'link', attributes: {rel: 'stylesheet', href: 'https://www.skunkworksacademy.com/assets/academy-brand-theme.css?rev=2026.11.05.2'}},
+    {tagName: 'script', attributes: {src: 'https://www.skunkworksacademy.com/assets/academy-navigation-v11.js?v=2026.09.08.2&nav=2026.12.06.1', defer: 'true', 'data-skunkworks-react-safe': 'true'}},
     {
       tagName: 'link',
-      attributes: {rel: 'icon', type: 'image/png', href: faviconBlack, media: '(prefers-color-scheme: light)'},
+      attributes: {rel: 'icon', type: 'image/png', href: 'https://www.skunkworksacademy.com/images/favicon-search.png', media: '(prefers-color-scheme: light)'},
     },
     {
       tagName: 'link',
-      attributes: {rel: 'icon', type: 'image/png', href: faviconWhite, media: '(prefers-color-scheme: dark)'},
+      attributes: {rel: 'icon', type: 'image/png', href: 'https://www.skunkworksacademy.com/images/favicon-search-dark.png', media: '(prefers-color-scheme: dark)'},
     },
     {
       tagName: 'link',
@@ -66,7 +70,7 @@ const config = {
         sitemap: {
           changefreq: 'weekly',
           priority: 0.7,
-          ignorePatterns: ['/login/**'],
+          ignorePatterns: ['/login/**', '/pathways/ghes-administrator/**', '/courses/ghes-*/**', '/courses/storage-defender-cluster-operations/**'],
         },
       },
     ],
@@ -76,7 +80,7 @@ const config = {
     metadata: [
       {name: 'description', content: course.summary},
       {name: 'author', content: 'Skunkworks Academy'},
-      {name: 'robots', content: 'index,follow,max-image-preview:large,max-snippet:-1'},
+      {name: 'robots', content: isPublishedCourse(course) ? 'index,follow,max-image-preview:large,max-snippet:-1' : 'noindex,follow'},
       {name: 'theme-color', content: '#050505'},
       {property: 'og:locale', content: 'en_ZA'},
       {property: 'og:type', content: 'website'},

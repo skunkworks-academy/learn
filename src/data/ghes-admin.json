@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "id": "ghes-administrator",
+  "title": "GitHub Enterprise Server Administrator",
+  "documentationVersion": "3.23",
+  "reviewedOn": "2026-12-12",
+  "status": "draft",
+  "totalEstimatedHours": 24,
+  "releaseNote": "Documentation baseline only. Recheck the approved GA release and patch before appliance exercises; 3.23 release-status signals conflicted at authoring review.",
+  "courses": [
+    {
+      "slug": "ghes-platform-foundations",
+      "configPath": "curricula/ghes-admin/ghes-platform-foundations.json",
+      "courseCode": "GHES-ADM-101",
+      "title": "GitHub Enterprise Server Platform Foundations",
+      "shortTitle": "Platform foundations",
+      "summary": "Plan a supportable GitHub Enterprise Server deployment, separate administrative access from developer traffic, and define evidence for a controlled handover.",
+      "level": "Foundation",
+      "estimatedHours": 6,
+      "audience": [
+        "Infrastructure administrators moving into self-hosted developer platforms"
+      ],
+      "prerequisites": [
+        "Use Git clone, commit and push in a disposable repository.",
+        "Read a network diagram and explain DNS, TLS and virtual machines."
+      ],
+      "outcomes": [
+        "Produce a deployment responsibility map that distinguishes appliance, infrastructure and optional service ownership.",
+        "Assess a fictional connectivity plan and produce scoped remediation for administrative and application traffic.",
+        "Define a reversible configuration review and acceptance record for a new platform service."
+      ],
+      "checks": [
+        {
+          "id": "CC-101-01",
+          "title": "Deployment and service ownership evidence review",
+          "moduleId": "101-01",
+          "outcomeNumbers": [
+            1
+          ],
+          "independent": true,
+          "evidence": "An annotated deployment boundary and six-row responsibility table, with assumptions and acceptance owners."
+        },
+        {
+          "id": "CC-101-02",
+          "title": "Network, storage and TLS readiness evidence review",
+          "moduleId": "101-02",
+          "outcomeNumbers": [
+            2
+          ],
+          "independent": true,
+          "evidence": "A corrected traffic matrix and a readiness checklist naming TLS and capacity owners."
+        },
+        {
+          "id": "CC-101-03",
+          "title": "Controlled configuration and handover evidence review",
+          "moduleId": "101-03",
+          "outcomeNumbers": [
+            3
+          ],
+          "independent": true,
+          "evidence": "A change record and service handover with acceptance probes, stop conditions and unresolved items."
+        }
+      ],
+      "modules": [
+        {
+          "id": "101-01",
+          "slug": "deployment-boundaries",
+          "title": "Deployment and service ownership",
+          "summary": "Map the appliance, infrastructure and optional services to named owners, dependencies and acceptance evidence.",
+          "outcome": "Produce a deployment responsibility map that distinguishes appliance, infrastructure and optional service ownership.",
+          "estimatedMinutes": 120,
+          "diagram": "/images/ghes-admin/101-01.svg",
+          "diagramText": "Developers; Application boundary; GHES appliance; Infrastructure team; Optional services",
+          "sources": [
+            "overview"
+          ],
+          "evidence": "An annotated deployment boundary and six-row responsibility table, with assumptions and acceptance owners."
+        },
+        {
+          "id": "101-02",
+          "slug": "network-storage-tls",
+          "title": "Network, storage and TLS readiness",
+          "summary": "Review traffic sources, service ports, certificate ownership and capacity assumptions before installation.",
+          "outcome": "Assess a fictional connectivity plan and produce scoped remediation for administrative and application traffic.",
+          "estimatedMinutes": 120,
+          "diagram": "/images/ghes-admin/101-02.svg",
+          "diagramText": "Developer zone; HTTPS and Git; Application service; Admin zone; Management access",
+          "sources": [
+            "network"
+          ],
+          "evidence": "A corrected traffic matrix and a readiness checklist naming TLS and capacity owners."
+        },
+        {
+          "id": "101-03",
+          "slug": "controlled-service-handover",
+          "title": "Controlled configuration and handover",
+          "summary": "Prepare a change record, acceptance probes, ownership handover and explicit stop conditions.",
+          "outcome": "Define a reversible configuration review and acceptance record for a new platform service.",
+          "estimatedMinutes": 120,
+          "diagram": "/images/ghes-admin/101-03.svg",
+          "diagramText": "Approved baseline; Configuration review; Acceptance probes; Owner sign-off; Operational handover",
+          "sources": [
+            "console"
+          ],
+          "evidence": "A change record and service handover with acceptance probes, stop conditions and unresolved items."
+        }
+      ]
+    },
+    {
+      "slug": "ghes-identity-governance",
+      "configPath": "curricula/ghes-admin/ghes-identity-governance.json",
+      "courseCode": "GHES-ADM-201",
+      "title": "GitHub Enterprise Server Identity and Governance",
+      "shortTitle": "Identity and governance",
+      "summary": "Design identity integration, review administrative privileges and investigate a synthetic audit trail using separate, reviewable competency checks.",
+      "level": "Intermediate",
+      "estimatedHours": 6,
+      "audience": [
+        "Platform, identity and security administrators"
+      ],
+      "prerequisites": [
+        "Demonstrate the platform foundation outcomes or equivalent experience.",
+        "Explain identity providers, groups and least privilege."
+      ],
+      "outcomes": [
+        "Design an identity flow and a separately controlled recovery-access procedure for a fictional enterprise.",
+        "Review a synthetic access inventory and propose least-privilege changes with accountable approval and reassessment.",
+        "Construct a UTC event timeline that separates observation, inference and missing evidence."
+      ],
+      "checks": [
+        {
+          "id": "CC-201-01",
+          "title": "Identity integration and recovery access evidence review",
+          "moduleId": "201-01",
+          "outcomeNumbers": [
+            1
+          ],
+          "independent": true,
+          "evidence": "An identity option decision, lifecycle map and recovery-access review with a test plan."
+        },
+        {
+          "id": "CC-201-02",
+          "title": "Privileges and account lifecycle evidence review",
+          "moduleId": "201-02",
+          "outcomeNumbers": [
+            2
+          ],
+          "independent": true,
+          "evidence": "A least-privilege review and independently testable joiner, mover and leaver evidence checklist."
+        },
+        {
+          "id": "CC-201-03",
+          "title": "Audit evidence and investigation evidence review",
+          "moduleId": "201-03",
+          "outcomeNumbers": [
+            3
+          ],
+          "independent": true,
+          "evidence": "A synthetic audit timeline and escalation note separating fact, inference and collection limits."
+        }
+      ],
+      "modules": [
+        {
+          "id": "201-01",
+          "slug": "identity-and-recovery-access",
+          "title": "Identity integration and recovery access",
+          "summary": "Compare identity choices, failure modes and access recovery without changing a live identity provider.",
+          "outcome": "Design an identity flow and a separately controlled recovery-access procedure for a fictional enterprise.",
+          "estimatedMinutes": 120,
+          "diagram": "/images/ghes-admin/201-01.svg",
+          "diagramText": "Person; Identity provider; GHES sign-in; Authorisation; Recovery control",
+          "sources": [
+            "identity"
+          ],
+          "evidence": "An identity option decision, lifecycle map and recovery-access review with a test plan."
+        },
+        {
+          "id": "201-02",
+          "slug": "privilege-lifecycle",
+          "title": "Privileges and account lifecycle",
+          "summary": "Separate platform administration, organisation ownership and repository access in joiner, mover and leaver cases.",
+          "outcome": "Review a synthetic access inventory and propose least-privilege changes with accountable approval and reassessment.",
+          "estimatedMinutes": 120,
+          "diagram": "/images/ghes-admin/201-02.svg",
+          "diagramText": "Business request; Scope decision; Approved role; Access review; Removal evidence",
+          "sources": [
+            "identity",
+            "audit"
+          ],
+          "evidence": "A least-privilege review and independently testable joiner, mover and leaver evidence checklist."
+        },
+        {
+          "id": "201-03",
+          "slug": "audit-evidence",
+          "title": "Audit evidence and investigation",
+          "summary": "Interpret synthetic audit records, identify collection gaps and prepare a proportionate escalation.",
+          "outcome": "Construct a UTC event timeline that separates observation, inference and missing evidence.",
+          "estimatedMinutes": 120,
+          "diagram": "/images/ghes-admin/201-03.svg",
+          "diagramText": "Audit records; UTC timeline; Observed facts; Evidence gaps; Escalation",
+          "sources": [
+            "audit"
+          ],
+          "evidence": "A synthetic audit timeline and escalation note separating fact, inference and collection limits."
+        }
+      ]
+    },
+    {
+      "slug": "ghes-automation-integrations",
+      "configPath": "curricula/ghes-admin/ghes-automation-integrations.json",
+      "courseCode": "GHES-ADM-202",
+      "title": "GitHub Enterprise Server Automation and Integrations",
+      "shortTitle": "Automation and integrations",
+      "summary": "Separate runner trust zones, plan controlled access to actions and assess integration permissions, webhook delivery and failure handling.",
+      "level": "Intermediate",
+      "estimatedHours": 6,
+      "audience": [
+        "DevOps engineers and developer platform administrators"
+      ],
+      "prerequisites": [
+        "Demonstrate the platform foundation outcomes or equivalent experience.",
+        "Read workflow YAML, JSON and HTTP request/response examples."
+      ],
+      "outcomes": [
+        "Design runner isolation for untrusted contributions and privileged deployment jobs.",
+        "Produce a dependency and approval plan for enabling actions in a restricted network.",
+        "Review an integration design for scoped access, authenticated delivery, duplicate handling and bounded retries."
+      ],
+      "checks": [
+        {
+          "id": "CC-202-01",
+          "title": "Runner trust and workload separation evidence review",
+          "moduleId": "202-01",
+          "outcomeNumbers": [
+            1
+          ],
+          "independent": true,
+          "evidence": "A runner trust matrix with allowed and denied routing, credential scope and lifecycle ownership."
+        },
+        {
+          "id": "CC-202-02",
+          "title": "Controlled actions and service dependencies evidence review",
+          "moduleId": "202-02",
+          "outcomeNumbers": [
+            2
+          ],
+          "independent": true,
+          "evidence": "An action-source decision and dependency acceptance record for a restricted network."
+        },
+        {
+          "id": "CC-202-03",
+          "title": "Integration permissions and failure handling evidence review",
+          "moduleId": "202-03",
+          "outcomeNumbers": [
+            3
+          ],
+          "independent": true,
+          "evidence": "An integration permission review and failure-handling trace for three independent message cases."
+        }
+      ],
+      "modules": [
+        {
+          "id": "202-01",
+          "slug": "runner-trust",
+          "title": "Runner trust and workload separation",
+          "summary": "Separate job trust levels, credentials and runner lifecycle before enabling automation.",
+          "outcome": "Design runner isolation for untrusted contributions and privileged deployment jobs.",
+          "estimatedMinutes": 120,
+          "diagram": "/images/ghes-admin/202-01.svg",
+          "diagramText": "Contribution; Trust decision; Build runner; Approval boundary; Deployment runner",
+          "sources": [
+            "actions"
+          ],
+          "evidence": "A runner trust matrix with allowed and denied routing, credential scope and lifecycle ownership."
+        },
+        {
+          "id": "202-02",
+          "slug": "controlled-actions-access",
+          "title": "Controlled actions and service dependencies",
+          "summary": "Compare local actions, controlled synchronisation and approved connectivity while recording storage and ownership.",
+          "outcome": "Produce a dependency and approval plan for enabling actions in a restricted network.",
+          "estimatedMinutes": 120,
+          "diagram": "/images/ghes-admin/202-02.svg",
+          "diagramText": "Workflow; Approved action source; GHES service; Runner egress; Storage and retention",
+          "sources": [
+            "connect"
+          ],
+          "evidence": "An action-source decision and dependency acceptance record for a restricted network."
+        },
+        {
+          "id": "202-03",
+          "slug": "integration-failure-handling",
+          "title": "Integration permissions and failure handling",
+          "summary": "Assess application scope, webhook processing and evidence without creating credentials or calling customer services.",
+          "outcome": "Review an integration design for scoped access, authenticated delivery, duplicate handling and bounded retries.",
+          "estimatedMinutes": 120,
+          "diagram": "/images/ghes-admin/202-03.svg",
+          "diagramText": "Event source; Verified delivery; Durable queue; Scoped app; Result and retry",
+          "sources": [
+            "apps",
+            "webhooks"
+          ],
+          "evidence": "An integration permission review and failure-handling trace for three independent message cases."
+        }
+      ]
+    },
+    {
+      "slug": "ghes-operations-recovery",
+      "configPath": "curricula/ghes-admin/ghes-operations-recovery.json",
+      "courseCode": "GHES-ADM-203",
+      "title": "GitHub Enterprise Server Operations and Recovery",
+      "shortTitle": "Operations and recovery",
+      "summary": "Triage platform incidents, distinguish replication from recoverable history, and justify an upgrade decision with explicit recovery and acceptance evidence.",
+      "level": "Advanced",
+      "estimatedHours": 6,
+      "audience": [
+        "Platform operations engineers and service owners"
+      ],
+      "prerequisites": [
+        "Demonstrate platform and identity outcomes or equivalent experience.",
+        "Explain recovery objectives and controlled change management."
+      ],
+      "outcomes": [
+        "Build a time-bounded incident hypothesis from synthetic metrics and service observations.",
+        "Evaluate a recovery proposal against recovery objectives, isolated restore evidence and data-overwrite risk.",
+        "Produce an evidence-based go/no-go decision for a fictional upgrade, with recovery and acceptance gates."
+      ],
+      "checks": [
+        {
+          "id": "CC-203-01",
+          "title": "Monitoring and incident triage evidence review",
+          "moduleId": "203-01",
+          "outcomeNumbers": [
+            1
+          ],
+          "independent": true,
+          "evidence": "A five-event incident timeline, hypothesis comparison and redacted service update."
+        },
+        {
+          "id": "CC-203-02",
+          "title": "Backups, replication and recovery evidence evidence review",
+          "moduleId": "203-02",
+          "outcomeNumbers": [
+            2
+          ],
+          "independent": true,
+          "evidence": "A recovery-objective assessment and isolated restore rehearsal plan with overwrite safeguards."
+        },
+        {
+          "id": "CC-203-03",
+          "title": "Upgrade decisions and post-change acceptance evidence review",
+          "moduleId": "203-03",
+          "outcomeNumbers": [
+            3
+          ],
+          "independent": true,
+          "evidence": "A change decision record with release verification, blockers, owners and post-change acceptance."
+        }
+      ],
+      "modules": [
+        {
+          "id": "203-01",
+          "slug": "incident-observation",
+          "title": "Monitoring and incident triage",
+          "summary": "Correlate symptoms, identify evidence gaps and draft safe escalation before choosing a change.",
+          "outcome": "Build a time-bounded incident hypothesis from synthetic metrics and service observations.",
+          "estimatedMinutes": 120,
+          "diagram": "/images/ghes-admin/203-01.svg",
+          "diagramText": "User symptom; Time window; Metrics and logs; Working hypothesis; Safe next probe",
+          "sources": [
+            "monitoring"
+          ],
+          "evidence": "A five-event incident timeline, hypothesis comparison and redacted service update."
+        },
+        {
+          "id": "203-02",
+          "slug": "recovery-evidence",
+          "title": "Backups, replication and recovery evidence",
+          "summary": "Separate availability replication, recoverable history and a deliberately tested recovery decision.",
+          "outcome": "Evaluate a recovery proposal against recovery objectives, isolated restore evidence and data-overwrite risk.",
+          "estimatedMinutes": 120,
+          "diagram": "/images/ghes-admin/203-02.svg",
+          "diagramText": "Primary data; Replication; Historical backup; Isolated restore; Recovery acceptance",
+          "sources": [
+            "ha",
+            "backup",
+            "restore"
+          ],
+          "evidence": "A recovery-objective assessment and isolated restore rehearsal plan with overwrite safeguards."
+        },
+        {
+          "id": "203-03",
+          "slug": "upgrade-go-no-go",
+          "title": "Upgrade decisions and post-change acceptance",
+          "summary": "Check release status, supported path, capacity, recovery evidence and service acceptance before scheduling change.",
+          "outcome": "Produce an evidence-based go/no-go decision for a fictional upgrade, with recovery and acceptance gates.",
+          "estimatedMinutes": 120,
+          "diagram": "/images/ghes-admin/203-03.svg",
+          "diagramText": "Release verification; Supported path; Recovery evidence; Controlled change; Acceptance decision",
+          "sources": [
+            "upgrade",
+            "releases"
+          ],
+          "evidence": "A change decision record with release verification, blockers, owners and post-change acceptance."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "overview",
+      "title": "GitHub Enterprise Server overview",
+      "url": "https://docs.github.com/en/enterprise-server@3.23/admin/overview/about-github-enterprise-server"
+    },
+    {
+      "id": "network",
+      "title": "Network ports",
+      "url": "https://docs.github.com/en/enterprise-server@3.23/admin/configuring-settings/configuring-network-settings/network-ports"
+    },
+    {
+      "id": "console",
+      "title": "Management Console",
+      "url": "https://docs.github.com/en/enterprise-server@3.23/admin/administering-your-instance/administering-your-instance-from-the-web-ui/about-the-management-console"
+    },
+    {
+      "id": "identity",
+      "title": "Identity and access fundamentals",
+      "url": "https://docs.github.com/en/enterprise-server@3.23/admin/concepts/identity-and-access-management/identity-and-access-management-fundamentals"
+    },
+    {
+      "id": "audit",
+      "title": "Enterprise audit events",
+      "url": "https://docs.github.com/en/enterprise-server@3.23/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/audit-log-events-for-your-enterprise"
+    },
+    {
+      "id": "actions",
+      "title": "Actions for enterprises",
+      "url": "https://docs.github.com/en/enterprise-server@3.23/admin/managing-github-actions-for-your-enterprise/getting-started-with-github-actions-for-your-enterprise/about-github-actions-for-enterprises"
+    },
+    {
+      "id": "connect",
+      "title": "Using actions in an enterprise",
+      "url": "https://docs.github.com/en/enterprise-server@3.23/admin/managing-github-actions-for-your-enterprise/managing-access-to-actions-from-githubcom/about-using-actions-in-your-enterprise"
+    },
+    {
+      "id": "apps",
+      "title": "Using GitHub Apps",
+      "url": "https://docs.github.com/en/enterprise-server@3.23/apps/using-github-apps/about-using-github-apps"
+    },
+    {
+      "id": "webhooks",
+      "title": "Webhook best practices",
+      "url": "https://docs.github.com/en/enterprise-server@3.23/webhooks/using-webhooks/best-practices-for-using-webhooks"
+    },
+    {
+      "id": "monitoring",
+      "title": "Monitoring an instance",
+      "url": "https://docs.github.com/en/enterprise-server@3.23/admin/monitoring-and-managing-your-instance/monitoring-your-instance/about-monitoring-your-instance"
+    },
+    {
+      "id": "ha",
+      "title": "High availability",
+      "url": "https://docs.github.com/en/enterprise-server@3.23/admin/monitoring-and-managing-your-instance/configuring-high-availability/about-high-availability-configuration"
+    },
+    {
+      "id": "backup",
+      "title": "Backup service",
+      "url": "https://docs.github.com/en/enterprise-server@3.23/admin/backing-up-and-restoring-your-instance/about-the-backup-service-for-github-enterprise-server"
+    },
+    {
+      "id": "restore",
+      "title": "Restoring a backup",
+      "url": "https://docs.github.com/en/enterprise-server@3.23/admin/backing-up-and-restoring-your-instance/restoring-from-a-backup"
+    },
+    {
+      "id": "upgrade",
+      "title": "Upgrade planning",
+      "url": "https://docs.github.com/en/enterprise-server@3.23/admin/upgrading-your-instance/preparing-to-upgrade/overview-of-the-upgrade-process"
+    },
+    {
+      "id": "releases",
+      "title": "3.23 release notes",
+      "url": "https://docs.github.com/en/enterprise-server@3.23/admin/release-notes"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "../../course.schema.json",
+  "schemaVersion": 1,
+  "courseCode": "GHES-ADM-203",
+  "title": "GitHub Enterprise Server Operations and Recovery",
+  "shortTitle": "Operations and recovery",
+  "summary": "Triage platform incidents, distinguish replication from recoverable history, and justify an upgrade decision with explicit recovery and acceptance evidence.",
+  "description": "Triage platform incidents, distinguish replication from recoverable history, and justify an upgrade decision with explicit recovery and acceptance evidence. Includes three standalone practice modules and independent evidence-based competency checks.",
+  "siteUrl": "https://learn.skunkworksacademy.com/",
+  "repository": "learn",
+  "locale": "en-ZA",
+  "version": "0.1.0",
+  "status": "draft",
+  "isTemplate": false,
+  "level": "Advanced",
+  "deliveryModes": [
+    "Self-paced",
+    "Virtual instructor-led"
+  ],
+  "estimatedHours": 6,
+  "audience": [
+    "Platform operations engineers and service owners"
+  ],
+  "prerequisites": [
+    "Demonstrate platform and identity outcomes or equivalent experience.",
+    "Explain recovery objectives and controlled change management."
+  ],
+  "outcomes": [
+    "Build a time-bounded incident hypothesis from synthetic metrics and service observations.",
+    "Evaluate a recovery proposal against recovery objectives, isolated restore evidence and data-overwrite risk.",
+    "Produce an evidence-based go/no-go decision for a fictional upgrade, with recovery and acceptance gates."
+  ],
+  "modules": [
+    {
+      "id": "203-01",
+      "title": "Monitoring and incident triage",
+      "summary": "Correlate symptoms, identify evidence gaps and draft safe escalation before choosing a change."
+    },
+    {
+      "id": "203-02",
+      "title": "Backups, replication and recovery evidence",
+      "summary": "Separate availability replication, recoverable history and a deliberately tested recovery decision."
+    },
+    {
+      "id": "203-03",
+      "title": "Upgrade decisions and post-change acceptance",
+      "summary": "Check release status, supported path, capacity, recovery evidence and service acceptance before scheduling change."
+    }
+  ],
+  "assessment": {
+    "knowledgeChecks": 6,
+    "finalAssessment": false,
+    "passMark": 80,
+    "capstone": false,
+    "competencyChecks": [
+      {
+        "id": "CC-203-01",
+        "title": "Monitoring and incident triage evidence review",
+        "moduleId": "203-01",
+        "outcomeNumbers": [
+          1
+        ],
+        "independent": true,
+        "evidence": "A five-event incident timeline, hypothesis comparison and redacted service update."
+      },
+      {
+        "id": "CC-203-02",
+        "title": "Backups, replication and recovery evidence evidence review",
+        "moduleId": "203-02",
+        "outcomeNumbers": [
+          2
+        ],
+        "independent": true,
+        "evidence": "A recovery-objective assessment and isolated restore rehearsal plan with overwrite safeguards."
+      },
+      {
+        "id": "CC-203-03",
+        "title": "Upgrade decisions and post-change acceptance evidence review",
+        "moduleId": "203-03",
+        "outcomeNumbers": [
+          3
+        ],
+        "independent": true,
+        "evidence": "A change decision record with release verification, blockers, owners and post-change acceptance."
+      }
+    ]
+  },
+  "labs": {
+    "included": true,
+    "requiresProvisioning": false
+  },
+  "credential": {
+    "type": "Completion recognition pending approval",
+    "badgeEligible": false
+  },
+  "registrationUrl": "https://portal.skunkworksacademy.com/",
+  "enrolmentUrl": "https://portal.skunkworksacademy.com/",
+  "loginUrl": "https://portal.skunkworksacademy.com/",
+  "supportEmail": "training@skunkworksacademy.com",
+  "accessPolicy": {
+    "publicContent": "Course overviews, outcomes, module previews, original concept diagrams and source references",
+    "protectedContent": "Full lessons, practice materials, competency tasks, marking rubrics and learner evidence",
+    "deliveryPlatform": "Academy Portal; course provisioning and entitlement integration pending"
+  }
+}

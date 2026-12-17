@@ -1,0 +1,105 @@
+{
+  "$schema": "../../course.schema.json",
+  "schemaVersion": 1,
+  "courseCode": "GHES-ADM-202",
+  "title": "GitHub Enterprise Server Automation and Integrations",
+  "shortTitle": "Automation and integrations",
+  "summary": "Separate runner trust zones, plan controlled access to actions and assess integration permissions, webhook delivery and failure handling.",
+  "description": "Separate runner trust zones, plan controlled access to actions and assess integration permissions, webhook delivery and failure handling. Includes three standalone practice modules and independent evidence-based competency checks.",
+  "siteUrl": "https://learn.skunkworksacademy.com/",
+  "repository": "learn",
+  "locale": "en-ZA",
+  "version": "0.1.0",
+  "status": "draft",
+  "isTemplate": false,
+  "level": "Intermediate",
+  "deliveryModes": [
+    "Self-paced",
+    "Virtual instructor-led"
+  ],
+  "estimatedHours": 6,
+  "audience": [
+    "DevOps engineers and developer platform administrators"
+  ],
+  "prerequisites": [
+    "Demonstrate the platform foundation outcomes or equivalent experience.",
+    "Read workflow YAML, JSON and HTTP request/response examples."
+  ],
+  "outcomes": [
+    "Design runner isolation for untrusted contributions and privileged deployment jobs.",
+    "Produce a dependency and approval plan for enabling actions in a restricted network.",
+    "Review an integration design for scoped access, authenticated delivery, duplicate handling and bounded retries."
+  ],
+  "modules": [
+    {
+      "id": "202-01",
+      "title": "Runner trust and workload separation",
+      "summary": "Separate job trust levels, credentials and runner lifecycle before enabling automation."
+    },
+    {
+      "id": "202-02",
+      "title": "Controlled actions and service dependencies",
+      "summary": "Compare local actions, controlled synchronisation and approved connectivity while recording storage and ownership."
+    },
+    {
+      "id": "202-03",
+      "title": "Integration permissions and failure handling",
+      "summary": "Assess application scope, webhook processing and evidence without creating credentials or calling customer services."
+    }
+  ],
+  "assessment": {
+    "knowledgeChecks": 6,
+    "finalAssessment": false,
+    "passMark": 80,
+    "capstone": false,
+    "competencyChecks": [
+      {
+        "id": "CC-202-01",
+        "title": "Runner trust and workload separation evidence review",
+        "moduleId": "202-01",
+        "outcomeNumbers": [
+          1
+        ],
+        "independent": true,
+        "evidence": "A runner trust matrix with allowed and denied routing, credential scope and lifecycle ownership."
+      },
+      {
+        "id": "CC-202-02",
+        "title": "Controlled actions and service dependencies evidence review",
+        "moduleId": "202-02",
+        "outcomeNumbers": [
+          2
+        ],
+        "independent": true,
+        "evidence": "An action-source decision and dependency acceptance record for a restricted network."
+      },
+      {
+        "id": "CC-202-03",
+        "title": "Integration permissions and failure handling evidence review",
+        "moduleId": "202-03",
+        "outcomeNumbers": [
+          3
+        ],
+        "independent": true,
+        "evidence": "An integration permission review and failure-handling trace for three independent message cases."
+      }
+    ]
+  },
+  "labs": {
+    "included": true,
+    "requiresProvisioning": false
+  },
+  "credential": {
+    "type": "Completion recognition pending approval",
+    "badgeEligible": false
+  },
+  "registrationUrl": "https://portal.skunkworksacademy.com/",
+  "enrolmentUrl": "https://portal.skunkworksacademy.com/",
+  "loginUrl": "https://portal.skunkworksacademy.com/",
+  "supportEmail": "training@skunkworksacademy.com",
+  "accessPolicy": {
+    "publicContent": "Course overviews, outcomes, module previews, original concept diagrams and source references",
+    "protectedContent": "Full lessons, practice materials, competency tasks, marking rubrics and learner evidence",
+    "deliveryPlatform": "Academy Portal; course provisioning and entitlement integration pending"
+  }
+}
